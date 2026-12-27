@@ -1,0 +1,7 @@
+Regression finished on desktop (1280×800) and mobile (390×844).
+
+**Result:** Day-01 scenarios S1–S13 and the smoke check (covering days 02–04) all passed. No console errors. No new bugs.
+
+**Known bug #15** still reproduces: double-clicking Delete removes two todos → `still_open: [15]`.
+
+Report: `out/report.json`
