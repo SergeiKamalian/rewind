@@ -1,0 +1,23 @@
+{
+  "summary": "Full regression across day-01 through day-04 plus the product smoke check on desktop (1280x800) and mobile (390x844). Core add, trim, empty/spaces rejection, toggle, delete, keyboard, long titles, and empty-state flows all passed with no console errors. Known bug #15 (double-click Delete removes two todos) was reproduced twice and remains open; no new bugs to report.",
+  "scenarios": [
+    { "id": "S1", "title": "Initial empty state visible", "result": "pass", "notes": "Heading, New todo, Add, No todos yet, no console errors on desktop and mobile." },
+    { "id": "S2", "title": "Add todo with Add button", "result": "pass", "notes": "Todo appears; field clears." },
+    { "id": "S3", "title": "Add todo with Enter", "result": "pass", "notes": "Enter submits and appends the todo." },
+    { "id": "S4", "title": "Reject empty and spaces-only titles", "result": "pass", "notes": "Empty and whitespace-only titles add nothing." },
+    { "id": "S5", "title": "Trim surrounding spaces", "result": "pass", "notes": "\"  Buy milk  \" appears as \"Buy milk\"." },
+    { "id": "S6", "title": "500-character title", "result": "pass", "notes": "Adds successfully; no horizontal overflow on desktop or mobile." },
+    { "id": "S7", "title": "Add 20 todos quickly in order", "result": "pass", "notes": "All 20 appear in insertion order." },
+    { "id": "S8", "title": "Toggle done and undo", "result": "pass", "notes": "Checkbox toggles; done state uses line-through styling." },
+    { "id": "S9", "title": "Delete middle todo", "result": "pass", "notes": "Only the targeted todo is removed on a single click." },
+    { "id": "S10", "title": "Delete all shows empty state", "result": "pass", "notes": "\"No todos yet.\" returns after clearing the list." },
+    { "id": "S11", "title": "Footer format version", "result": "pass", "notes": "Footer shows Format version 1." },
+    { "id": "S12", "title": "Keyboard-only add, toggle, delete", "result": "pass", "notes": "Tab/type/Enter, Space on checkbox, Enter/Space on Delete all work." },
+    { "id": "S13", "title": "Mobile viewport S2–S10", "result": "pass", "notes": "Repeated on 390x844; no overflow; behaviors match desktop." },
+    { "id": "SMOKE", "title": "Product smoke check desktop and mobile", "result": "pass", "notes": "Load, add two, toggle, delete second, footer, keyboard usable; covers day-02/03/04." },
+    { "id": "KB15", "title": "Re-check known bug #15 double-click Delete", "result": "fail", "notes": "Still open: double-click Delete removes two todos; reproduced twice on desktop." }
+  ],
+  "bugs": [],
+  "fixed": [],
+  "still_open": [15]
+}
